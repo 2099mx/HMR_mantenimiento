@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMR - Tríptico Comercial Interactivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+        }
+        /* Efecto de plegado/perspectiva para el tríptico */
+        .triptico-container {
+            perspective: 2000px;
+        }
+        .panel-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header / Barra de Navegación del Tríptico -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Brand / Logo -->
+            <div class="flex items-center gap-3">
+                <!-- SVG LOGO HMR -->
+                <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" rx="16" fill="#1e293b"/>
+                    <!-- Letras HMR estilizadas -->
+                    <path d="M25 30V70M25 50H45M45 30V70" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M55 70V30L65 50L75 30V70" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Símbolo de Aire / HVAC -->
+                    <path d="M35 75C45 75 48 83 58 83C68 83 72 75 82 75" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M25 22C38 22 42 15 55 15C68 15 72 22 85 22" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">HMR</span>
+                    <p class="text-xs text-slate-400 font-semibold tracking-widest">MANTENIMIENTO INDUSTRIAL</p>
+                </div>
+            </div>
+
+            <!-- Vista Selector (Pestañas de Tríptico) -->
+            <div class="flex bg-slate-950 p-1 rounded-full border border-slate-800">
+                <button id="btn-exterior" onclick="cambiarVista('exterior')" class="px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-lg shadow-sky-500/20">
+                    Cara Exterior
+                </button>
+                <button id="btn-interior" onclick="cambiarVista('interior')" class="px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition-all duration-300">
+                    Cara Interior
+                </button>
+            </div>
+
+            <!-- CTA Directo -->
+            <button onclick="abrirModalCotizar('General')" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-bold px-5 py-2 rounded-full text-sm shadow-lg shadow-orange-500/10 transition-all">
+                Cotizar Póliza
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT: El Tríptico -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+        
+        <!-- Instrucción de interacción -->
+        <p class="text-center text-xs text-slate-400 mb-4 animate-pulse">
+            💡 Consejo: Utiliza los botones de arriba para "doblar" el tríptico y ver el reverso.
+        </p>
+
+        <!-- CONTENEDOR VISTA EXTERIOR -->
+        <div id="vista-exterior" class="grid grid-cols-1 lg:grid-cols-3 gap-6 transition-all duration-500 triptico-container">
+            
+            <!-- PANEL 1 (EXTERIOR IZQUIERDA): Quiénes Somos / Servicios Adicionales -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between panel-shadow relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-sky-500/5 rounded-full blur-2xl"></div>
+                <div>
+                    <span class="text-sky-400 text-xs font-extrabold uppercase tracking-widest">Panel 1 · Introducción</span>
+                    <h2 class="text-2xl font-bold mt-2 text-white border-b border-slate-800 pb-3">¿Quiénes Somos?</h2>
+                    <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                        En <strong class="text-sky-400">HMR Mantenimiento Industrial</strong>, somos especialistas dedicados a salvaguardar la continuidad operativa de tus instalaciones. Nos enfocamos en el diagnóstico, reparación y optimización de equipos críticos.
+                    </p>
+
+                    <h3 class="text-lg font-bold mt-6 text-slate-200">Servicios Especializados</h3>
+                    <ul class="mt-3 space-y-3">
+                        <li class="flex items-start gap-3">
+                            <div class="p-1 rounded bg-sky-500/10 text-sky-400 mt-1">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-300"><strong>Venta de Equipos:</strong> Unidades eficientes de última tecnología.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="p-1 rounded bg-sky-500/10 text-sky-400 mt-1">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-300"><strong>Suministro de Refacciones:</strong> Originales y de rápida disponibilidad.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="p-1 rounded bg-sky-500/10 text-sky-400 mt-1">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-300"><strong>Instalaciones Nuevas:</strong> Ingeniería de precisión de inicio a fin.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="p-1 rounded bg-sky-500/10 text-sky-400 mt-1">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="text-sm text-slate-300"><strong>Servicios Individuales:</strong> Solución de averías y emergencias sin contratos de por medio.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-8 border-t border-slate-800/80 pt-4 flex items-center gap-3">
+                    <span class="text-xs text-slate-400">Eficiencia · Confiabilidad · Rapidez</span>
+                </div>
+            </div>
+
+            <!-- PANEL 2 (EXTERIOR CENTRO): Contraportada / Contacto -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between panel-shadow relative overflow-hidden">
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-orange-500/5 rounded-full blur-2xl"></div>
+                <div>
+                    <span class="text-orange-400 text-xs font-extrabold uppercase tracking-widest">Panel 2 · Contraportada</span>
+                    <h2 class="text-2xl font-bold mt-2 text-white border-b border-slate-800 pb-3">Contacto Directo</h2>
+                    <p class="text-slate-300 text-sm mt-4">
+                        Estamos listos para atenderte las 24 horas del día en emergencias críticas de enfriamiento.
+                    </p>
+
+                    <!-- Tarjetas de Información -->
+                    <div class="mt-6 space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                            <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Atención Telefónica</p>
+                                <p class="text-sm font-bold text-slate-200">+52 (442) 870 2358</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                            <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Correo Electrónico</p>
+                                <p class="text-sm font-bold text-slate-200">hmrmantenimiento@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                            <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Ubicación Central</p>
+                                <p class="text-sm font-bold text-slate-200">Querétaro, Qro. México</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center bg-slate-950 p-4 rounded-xl border border-dashed border-slate-800">
+                    <span class="text-xs text-slate-400 block mb-2">¿Listo para asegurar tu operación?</span>
+                    <button onclick="abrirModalCotizar('Especializado')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors">
+                        Solicitar Visita de Diagnóstico
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 3 (EXTERIOR DERECHA): Portada Principal -->
+            <div class="bg-gradient-to-br from-blue-950 via-slate-900 to-sky-950 border-2 border-sky-500/30 rounded-2xl p-6 flex flex-col justify-between panel-shadow relative overflow-hidden group">
+                <!-- Efectos visuales de fondo -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
+                <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-orange-500/10 rounded-full blur-2xl group-hover:bg-orange-500/20 transition-all duration-700"></div>
+                
+                <div>
+                    <span class="text-sky-400 text-xs font-extrabold uppercase tracking-widest bg-sky-950/80 border border-sky-500/30 px-2.5 py-1 rounded-full">Portada Oficial</span>
+                    
+                    <div class="mt-10 flex flex-col items-center text-center">
+                        <!-- SVG Big Logo -->
+                        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 mb-6 shadow-xl shadow-cyan-950/20">
+                            <svg class="w-24 h-24 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Base hexagonal industrial -->
+                                <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#111827" stroke="#0ea5e9" stroke-width="4"/>
+                                <!-- Letras -->
+                                <text x="50" y="52" fill="white" font-size="22" font-weight="900" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">HMR</text>
+                                <text x="50" y="68" fill="#38bdf8" font-size="8" font-weight="700" text-anchor="middle" letter-spacing="2">INDUSTRIAL</text>
+                                <!-- Ondas Clima -->
+                                <path d="M30 75 Q40 68 50 75 T70 75" stroke="#f97316" stroke-width="2" fill="none"/>
+                                <path d="M30 25 Q40 18 50 25 T70 25" stroke="#38bdf8" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        
+                        <h1 class="text-3xl font-black text-white leading-tight">
+                            Mantenimiento <span class="bg-gradient-to-r from-sky-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent">HVAC e Industrial</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm mt-4 italic font-medium">
+                            “Protegemos la operación que mueve tu empresa.”
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <div class="bg-slate-950/70 border border-slate-800/80 p-3 rounded-xl flex items-center justify-between text-xs text-slate-400">
+                        <span>Chillers • VRF • Cámaras Frías</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-emerald-400 font-bold">Activo 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTENEDOR VISTA INTERIOR (OCULTO POR DEFECTO) -->
+        <div id="vista-interior" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6 transition-all duration-500 triptico-container">
+            
+            <!-- PANEL 1 (INTERIOR IZQUIERDA): Beneficios y Coberturas -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between panel-shadow">
+                <div>
+                    <span class="text-sky-400 text-xs font-extrabold uppercase tracking-widest">Panel 1 · Beneficios</span>
+                    <h2 class="text-2xl font-bold mt-2 text-white border-b border-slate-800 pb-3">Pólizas de Mantenimiento</h2>
+                    <p class="text-sm text-slate-300 mt-3 font-semibold">¿Por qué contratar una póliza con nosotros?</p>
+                    
+                    <div class="mt-4 space-y-3.5">
+                        <div class="flex gap-3">
+                            <span class="text-sky-400 text-lg font-bold">01.</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-200">Mantenimiento Preventivo Programado</h4>
+                                <p class="text-xs text-slate-400">Calendario riguroso para asegurar tus equipos.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="text-orange-400 text-lg font-bold">02.</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-200">Atención Prioritaria en Emergencias</h4>
+                                <p class="text-xs text-slate-400">Estás en la cima de nuestra lista de respuestas.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="text-emerald-400 text-lg font-bold">03.</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-200">Reducción de Consumo Eléctrico</h4>
+                                <p class="text-xs text-slate-400">Equipos optimizados gastan hasta un 30% menos.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="text-amber-400 text-lg font-bold">04.</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-200">Descuentos Preferenciales</h4>
+                                <p class="text-xs text-slate-400">Ahorra en repuestos originales y equipos de reemplazo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                    <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-2">✔ Todo plan incluye:</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Limpieza de serpentines, diagnóstico eléctrico, medición de parámetros, detección de fugas y entrega inmediata de **reporte digital con evidencia fotográfica**.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PANEL 2 (INTERIOR CENTRO): Equipos que Atendemos -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between panel-shadow">
+                <div>
+                    <span class="text-cyan-400 text-xs font-extrabold uppercase tracking-widest">Panel 2 · Cobertura</span>
+                    <h2 class="text-2xl font-bold mt-2 text-white border-b border-slate-800 pb-3">Atendemos a:</h2>
+                    
+                    <!-- Grid de Equipos -->
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/40 transition-colors">
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Grandes Industrias</span>
+                            <span class="text-sm font-bold text-white mt-1">Chillers</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/40 transition-colors">
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Eficiencia Variable</span>
+                            <span class="text-sm font-bold text-white mt-1">Sistemas VRF</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/40 transition-colors">
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Cadena de Frío</span>
+                            <span class="text-sm font-bold text-white mt-1">Cámaras Frías</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/40 transition-colors">
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Comerciales</span>
+                            <span class="text-sm font-bold text-white mt-1">Equipos Paquete</span>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/40 transition-colors col-span-2">
+                            <span class="text-xs text-slate-400 uppercase font-semibold">Residenciales y Oficinas</span>
+                            <span class="text-sm font-bold text-white mt-1">Mini Split / Multi Split</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <p class="text-xs text-center text-slate-400">
+                        Cobertura en sectores <strong class="text-slate-200">Industrial, Comercial y Residencial</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PANEL 3 (INTERIOR DERECHA): Estructura de Pólizas -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between panel-shadow">
+                <div>
+                    <span class="text-amber-400 text-xs font-extrabold uppercase tracking-widest">Panel 3 · Estructura de Costos</span>
+                    <h2 class="text-2xl font-bold mt-2 text-white border-b border-slate-800 pb-3">Estructura de Planes</h2>
+
+                    <!-- Planes -->
+                    <div class="mt-4 space-y-3">
+                        <!-- Póliza Básica -->
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-extrabold text-sky-400 uppercase tracking-widest">Póliza Básica</span>
+                                <span class="text-xs text-slate-400">2 Visitas/Año</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">Limpieza general, revisión eléctrica integral y reporte técnico.</p>
+                            <span class="text-[10px] text-amber-500 block mt-1 font-bold">Ideal para residencial y pequeños comercios.</span>
+                        </div>
+
+                        <!-- Póliza Ejecutiva -->
+                        <div class="bg-slate-950 p-3 rounded-xl border-2 border-amber-500/30 relative">
+                            <div class="absolute -top-2.5 right-3 bg-amber-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase">Recomendado</div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">Póliza Ejecutiva</span>
+                                <span class="text-xs text-slate-400">3 Visitas/Año</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">Atención rápida en 48 hrs, diagnóstico completo de fugas y 10% desc. en refacciones.</p>
+                            <span class="text-[10px] text-amber-500 block mt-1 font-bold">Ideal para oficinas y locales comerciales.</span>
+                        </div>
+
+                        <!-- Póliza Personalizada -->
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-widest">Póliza a tu Medida</span>
+                                <span class="text-xs text-emerald-400 font-bold">Custom</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">Ajustamos la póliza conforme a tus necesidades técnicas específicas y flujos operativos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <button onclick="abrirModalCotizar('Póliza a tu Medida')" class="w-full bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-md transition-all">
+                        Diseñar Póliza a Medida 🛠
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COTIZADOR DE PÓLIZAS INTERACTIVO -->
+        <section class="mt-12 bg-slate-950 rounded-2xl border border-slate-800 p-6 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-cyan-500/10 to-blue-500/0 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-extrabold tracking-widest text-orange-400 uppercase">Herramienta Comercial</span>
+                    <h3 class="text-2xl font-black text-white mt-1">Pre-Cotizador de Póliza de Mantenimiento</h3>
+                    <p class="text-xs text-slate-400 mt-1">Calcula un aproximado del plan ideal para tus equipos en segundos</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <!-- Configuración -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-400 mb-2">1. Selecciona tu Tipo de Equipo principal</label>
+                            <select id="cot-equipo" onchange="calcularPrecotizacion()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-slate-200 focus:border-sky-500 focus:outline-none">
+                                <option value="mini-split">Mini Splits (Oficina/Residencial)</option>
+                                <option value="paquete">Equipos Paquete (Comercial)</option>
+                                <option value="vrf">Sistemas VRF (Gran Oficina/Hotel)</option>
+                                <option value="camara-fria">Cámaras Frías (Logística/Alimentos)</option>
+                                <option value="chiller">Chillers (Gran Industria)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-400 mb-2">2. Cantidad aproximada de equipos</label>
+                            <div class="flex items-center gap-3">
+                                <input type="range" id="cot-cantidad" min="1" max="25" value="3" oninput="actualizarRango(this.value)" class="w-full accent-sky-500">
+                                <span id="cantidad-badge" class="bg-sky-500/10 text-sky-400 border border-sky-500/20 text-sm font-extrabold px-3 py-1 rounded">3</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-400 mb-2">3. Frecuencia de Mantenimiento Deseada</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setFrecuencia(2, this)" class="frec-btn border-2 border-sky-500 bg-sky-950/40 text-sky-300 py-2 rounded-lg text-xs font-bold transition-all">2 al año (Básica)</button>
+                                <button type="button" onclick="setFrecuencia(3, this)" class="frec-btn border border-slate-800 bg-slate-900 text-slate-400 py-2 rounded-lg text-xs font-bold transition-all">3 al año (Ejecutiva)</button>
+                                <button type="button" onclick="setFrecuencia(4, this)" class="frec-btn border border-slate-800 bg-slate-900 text-slate-400 py-2 rounded-lg text-xs font-bold transition-all">4 al año (Crítica)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultados de Pre-Cotización -->
+                    <div class="bg-slate-900 border border-slate-800/80 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Resumen del Plan</span>
+                            <h4 id="resultado-plan" class="text-lg font-bold text-white mt-1">Plan PYME Estándar</h4>
+                            
+                            <div class="mt-4 space-y-2 border-t border-slate-800 pt-3 text-xs text-slate-300">
+                                <p class="flex justify-between"><span>Equipos a cubrir:</span> <strong id="res-equipos">3 Equipos</strong></p>
+                                <p class="flex justify-between"><span>Frecuencia:</span> <strong id="res-frecuencia">2 mantenimientos preventivos / año</strong></p>
+                                <p class="flex justify-between"><span>Ahorro Eléctrico Estimado:</span> <strong class="text-emerald-400">Hasta 25% anual</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 border-t border-slate-800 pt-4">
+                            <button onclick="enviarPrecotizacion()" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-extrabold py-3 px-4 rounded-xl text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                                <span>Solicitar Presupuesto Formal</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 HMR Mantenimiento Industrial. Todos los derechos reservados.</p>
+            <p>Diseño y Soluciones de Ingeniería HVAC para la Industria de la Transformación.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL COTIZADOR / CONTACTO -->
+    <div id="modal-cotizar" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+            <!-- Header Modal -->
+            <div class="bg-slate-950 px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-white text-lg">Solicitud de Cotización</h3>
+                    <p id="modal-subtitulo" class="text-xs text-sky-400">Póliza Personalizada HMR</p>
+                </div>
+                <button onclick="cerrarModal()" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            <!-- Cuerpo Formulario -->
+            <div class="p-6">
+                <form id="form-solicitud" onsubmit="procesarSolicitud(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Nombre Comercial de la Empresa</label>
+                        <input type="text" required placeholder="Ej. Industrias Monterrey S.A." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Correo de Contacto</label>
+                        <input type="email" required placeholder="correo@empresa.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Teléfono / WhatsApp</label>
+                        <input type="tel" required placeholder="Ej. 442 555 1234" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Detalles Adicionales del Proyecto</label>
+                        <textarea rows="3" placeholder="Ej. Requerimos cotización para mantenimiento de 2 chillers de 50 toneladas y 3 cámaras de refrigeración." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-sky-500 focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-slate-950 font-extrabold py-2.5 rounded-lg text-sm transition-colors shadow-lg shadow-sky-500/20">
+                            Enviar Solicitud
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE MENSAJES (Alternativa a alertas del navegador) -->
+    <div id="modal-alerta" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-2">¡Solicitud Registrada!</h4>
+            <p id="alerta-texto" class="text-sm text-slate-400 mb-6">Hemos recibido tu consulta técnica. Un ingeniero especialista de HMR se comunicará contigo de inmediato.</p>
+            <button onclick="cerrarAlerta()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-6 rounded-lg text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        // Estado de la frecuencia en el cotizador
+        let frecuenciaSeleccionada = 2;
+
+        function cambiarVista(vista) {
+            const exterior = document.getElementById('vista-exterior');
+            const interior = document.getElementById('vista-interior');
+            const btnExt = document.getElementById('btn-exterior');
+            const btnInt = document.getElementById('btn-interior');
+
+            if (vista === 'exterior') {
+                exterior.classList.remove('hidden');
+                interior.classList.add('hidden');
+                btnExt.className = "px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-lg shadow-sky-500/20";
+                btnInt.className = "px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition-all duration-300";
+            } else {
+                exterior.classList.add('hidden');
+                interior.classList.remove('hidden');
+                btnInt.className = "px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 bg-sky-500 text-white shadow-lg shadow-sky-500/20";
+                btnExt.className = "px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition-all duration-300";
+            }
+        }
+
+        function actualizarRango(valor) {
+            document.getElementById('cantidad-badge').textContent = valor;
+            calcularPrecotizacion();
+        }
+
+        function setFrecuencia(frec, elemento) {
+            frecuenciaSeleccionada = frec;
+            
+            // Limpiar clases de botones de frecuencia
+            const botones = document.querySelectorAll('.frec-btn');
+            botones.forEach(btn => {
+                btn.className = "frec-btn border border-slate-800 bg-slate-900 text-slate-400 py-2 rounded-lg text-xs font-bold transition-all";
+            });
+
+            // Seleccionar el presionado
+            elemento.className = "frec-btn border-2 border-sky-500 bg-sky-950/40 text-sky-300 py-2 rounded-lg text-xs font-bold transition-all";
+            calcularPrecotizacion();
+        }
+
+        function calcularPrecotizacion() {
+            const equipo = document.getElementById('cot-equipo').value;
+            const cantidad = parseInt(document.getElementById('cot-cantidad').value);
+            
+            const resPlan = document.getElementById('resultado-plan');
+            const resEquipos = document.getElementById('res-equipos');
+            const resFrecuencia = document.getElementById('res-frecuencia');
+
+            // Actualización de UI descriptiva basada en decisiones técnicas
+            resEquipos.textContent = `${cantidad} Unidad(es)`;
+            resFrecuencia.textContent = `${frecuenciaSeleccionada} Visitas Preventivas / Año`;
+
+            let planNombre = "Plan Básico HMR";
+            if (frecuenciaSeleccionada === 3) {
+                planNombre = "Plan Ejecutiva Preferente";
+            } else if (frecuenciaSeleccionada === 4) {
+                planNombre = "Plan Industrial Alto Rendimiento";
+            }
+
+            if (equipo === 'chiller' || equipo === 'camara-fria') {
+                planNombre = `Plan Heavy HVAC: ${planNombre}`;
+            }
+
+            resPlan.textContent = planNombre;
+        }
+
+        // Modales
+        function abrirModalCotizar(tipo) {
+            document.getElementById('modal-subtitulo').textContent = `Servicio: ${tipo}`;
+            document.getElementById('modal-cotizar').classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-cotizar').classList.add('hidden');
+        }
+
+        function procesarSolicitud(event) {
+            event.preventDefault();
+            cerrarModal();
+            mostrarAlerta();
+            document.getElementById('form-solicitud').reset();
+        }
+
+        function enviarPrecotizacion() {
+            const plan = document.getElementById('resultado-plan').textContent;
+            const equipos = document.getElementById('res-equipos').textContent;
+            const frec = document.getElementById('res-frecuencia').textContent;
+            
+            document.getElementById('modal-subtitulo').textContent = `${plan} (${equipos})`;
+            document.getElementById('modal-cotizar').classList.remove('hidden');
+        }
+
+        function mostrarAlerta() {
+            document.getElementById('modal-alerta').classList.remove('hidden');
+        }
+
+        function cerrarAlerta() {
+            document.getElementById('modal-alerta').classList.add('hidden');
+        }
+
+        // Inicializar cotizador en carga
+        calcularPrecotizacion();
+    </script>
+</body>
+</html>
